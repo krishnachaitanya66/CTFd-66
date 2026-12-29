@@ -59,25 +59,22 @@
         <hr class="w-50 mx-auto">
       {% endif %}
 
-      <h2 id="team-place" class="text-center">
-        {# This intentionally hides the team's place when scores are hidden because this can be
-          their internal profile and we don't want to leak their place in the CTF. #}
-
-        {# Public page hiding is done at the route level #}
-        {% if scores_visible() %}
-          {% if place %}
-            {{ place }}
-            <small>place</small>
+      <div class="profile-stat-strip">
+        <div class="profile-stat-pill" id="team-place">
+          {% if scores_visible() %}
+            {% if place %}
+              <div class="stat-val">{{ place }}</div>
+              <div class="stat-lbl">{% trans %}Place{% endtrans %}</div>
+            {% endif %}
           {% endif %}
-        {% endif %}
-      </h2>
-
-      <h2 id="team-score" class="text-center">
-        {% if score %}
-          {{ score }}
-          <small>points</small>
-        {% endif %}
-      </h2>
+        </div>
+        <div class="profile-stat-pill" id="team-score">
+          {% if score %}
+            <div class="stat-val">{{ score }}</div>
+            <div class="stat-lbl">{% trans %}Points{% endtrans %}</div>
+          {% endif %}
+        </div>
+      </div>
     </div>
   </div>
 
@@ -88,8 +85,9 @@
 
     <div class="row">
       <div class="col-md-12">
-        <h3>{% trans %}Members{% endtrans %}</h3>
-        <table class="table table-striped align-middle">
+        <h3 class="mb-3">{% trans %}Members{% endtrans %}</h3>
+        <div class="table-card">
+        <table class="table table-hover align-middle">
           <thead>
           <tr>
             <th>{% trans %}User Name{% endtrans %}</th>
@@ -115,6 +113,7 @@
           {% endfor %}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
 
@@ -148,10 +147,11 @@
         <br>
       {% endif %}
 
-      <div class="row">
+      <div class="row mt-4">
         <div class="col-md-12">
-          <h3>{% trans %}Solves{% endtrans %}</h3>
-          <table class="table table-striped align-middle">
+          <h3 class="mb-3">{% trans %}Solves{% endtrans %}</h3>
+          <div class="table-card">
+          <table class="table table-hover align-middle">
             <thead>
             <tr>
               <th class="text-center">{% trans %}Challenge{% endtrans %}</th>
@@ -177,12 +177,14 @@
             {% endfor %}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 
       <div class="clearfix"></div>
 
-      <div class="row" x-data="TeamGraphs">
+      <div class="surface-card mt-4" x-data="TeamGraphs">
+        <div class="row">
         <div class="col-md-6 d-none d-md-block d-lg-block py-4">
           <div class="progress">
             <div
@@ -240,6 +242,7 @@
               <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner"></i>
             </div>
           </div>
+        </div>
         </div>
       </div>
     {% else %}

@@ -1,22 +1,62 @@
-/* Table styles
+/* Table styles — Porcelain & Signal Blue
 -------------------------------------------------- */
 
-// Center text in table cells, except the first cell
-.table tr > :not(:first-child) {
-  text-align: center;
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: var(--porcelain-canvas);
+  --bs-table-hover-bg: var(--porcelain-hover);
+  --bs-table-border-color: var(--porcelain-border);
+  margin-bottom: 0;
+  color: var(--signal-navy);
+
+  > thead {
+    background-color: var(--porcelain-subtle);
+
+    > tr > th {
+      white-space: nowrap;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--signal-muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--porcelain-border);
+    }
+
+    > tr > :first-child {
+      padding-left: 1.25rem;
+    }
+  }
+
+  > tbody > tr {
+    transition: background-color 0.14s ease;
+
+    > td,
+    > th {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--porcelain-border);
+      vertical-align: middle;
+    }
+
+    > :first-child {
+      padding-left: 1.25rem;
+    }
+
+    &:last-child > td,
+    &:last-child > th {
+      border-bottom: none;
+    }
+  }
+
+  tr > :not(:first-child) {
+    text-align: center;
+  }
 }
 
-// Add some default spacing to table cells
-.table > tbody > tr > td {
-  padding: 0.8rem 1rem;
-}
-
-// Add some padding from the edge of table
-.table > thead > tr > :first-child {
-  padding-left: 1rem;
-}
-
-// Do not wrap text in table headers
-.table > thead > th {
-  white-space: nowrap;
+.table-card {
+  background-color: var(--porcelain-surface);
+  border: 1px solid var(--porcelain-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }

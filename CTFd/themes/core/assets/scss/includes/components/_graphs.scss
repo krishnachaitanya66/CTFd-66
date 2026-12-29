@@ -1,21 +1,22 @@
-/* Graph styles
+/* Graph styles — Porcelain & Signal Blue
 -------------------------------------------------- */
 
 #score-graph {
   min-height: 400px;
+  width: 100%;
 }
 
 #solves-graph {
   display: block;
-  height: 350px;
+  height: 360px;
 }
 
 #keys-pie-graph {
-  min-height: 400px;
+  min-height: 380px;
   display: block;
 }
 
 #categories-pie-graph {
-  min-height: 400px;
+  min-height: 380px;
   display: block;
 }

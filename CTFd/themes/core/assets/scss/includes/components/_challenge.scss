@@ -1,12 +1,16 @@
-/* Challenge styles
+/* Challenge styles — Flagship Wave Grid & Modal (Porcelain & Signal Blue)
 -------------------------------------------------- */
 
 .challenge-desc,
 .challenge-solution-content {
   overflow-wrap: anywhere;
+  color: var(--signal-navy);
+  line-height: 1.65;
+  font-size: 0.96rem;
 
   img {
     max-width: 100%;
+    border-radius: 0.6rem;
   }
 
   table {
@@ -15,47 +19,458 @@
     max-width: 100%;
     overflow-x: auto;
     margin-bottom: 1rem;
+    border-collapse: collapse;
   }
 
   table,
   th,
   td {
-    border: 1px solid gray;
+    border: 1px solid var(--porcelain-border-strong);
   }
 
   th,
   td {
-    padding: 0.25rem 0.5rem;
+    padding: 0.35rem 0.65rem;
     overflow-wrap: normal;
   }
+
+  pre,
+  code {
+    border-radius: 0.45rem;
+  }
 }
 
-[data-bs-theme="light"] .challenge-button {
-  border: none;
-  box-shadow: 0 0 15px var(--bs-secondary);
+/* Search & Wave Filter Toolbar */
+.challenge-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
 
-  &.challenge-solved {
-    background-color: #29c830;
+.challenge-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 380px;
 
-    &:hover {
-      background-color: #37d63e;
+  .challenge-search-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--signal-muted);
+    font-size: 0.88rem;
+    pointer-events: none;
+  }
+
+  .challenge-search-input {
+    padding-left: 2.45rem !important;
+    border-radius: 0.7rem;
+    background-color: var(--porcelain-surface);
+    border: 1px solid var(--porcelain-border);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.9rem;
+
+    &:focus {
+      border-color: var(--signal-blue);
+      box-shadow: 0 0 0 3px var(--signal-blue-ring);
     }
   }
 }
 
-[data-bs-theme="dark"] .challenge-button {
+.wave-filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--porcelain-surface);
+  border: 1px solid var(--porcelain-border);
+  padding: 0.3rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.wave-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   border: none;
-  background-color: var(--bs-gray-dark);
+  background: transparent;
+  color: var(--signal-slate);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+
+  .wave-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background-color: var(--porcelain-subtle);
+    color: var(--signal-muted);
+  }
 
   &:hover {
-    background-color: var(--bs-gray);
+    color: var(--signal-navy);
+    background-color: var(--porcelain-subtle);
+  }
+
+  &.active {
+    background-color: var(--signal-blue);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(11, 95, 255, 0.22);
+
+    .wave-count {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+  }
+}
+
+/* Badges */
+.challenge-wave-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background-color: var(--signal-blue-soft);
+  color: var(--signal-blue);
+}
+
+.challenge-pts-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--signal-blue-soft);
+  color: var(--signal-blue);
+  white-space: nowrap;
+
+  &.challenge-pts-lg {
+    font-size: 0.88rem;
+    padding: 0.28rem 0.8rem;
+  }
+}
+
+.challenge-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: var(--porcelain-subtle);
+  color: var(--signal-muted);
+}
+
+/* Flagship Challenge Card V2 */
+.challenge-button.challenge-card-v2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  background-color: var(--porcelain-surface);
+  color: var(--signal-navy);
+  border: 1px solid var(--porcelain-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  min-height: 176px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--signal-blue);
+    box-shadow: var(--shadow-md);
+    outline: none;
+  }
+
+  .challenge-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .challenge-card-body {
+    flex: 1;
+  }
+
+  .challenge-card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--signal-navy);
+    margin: 0 0 0.55rem;
+    line-height: 1.3;
+  }
+
+  .challenge-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .challenge-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--porcelain-subtle);
+  }
+
+  .challenge-card-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--signal-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .challenge-card-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.55rem;
+    background-color: var(--signal-blue);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: background-color 0.16s ease;
+  }
+
+  &:hover .challenge-card-cta {
+    background-color: var(--signal-blue-hover);
   }
 
   &.challenge-solved {
-    background-color: #29c830;
+    background-color: var(--status-success-soft);
+    border-color: var(--status-success-border);
+
+    .challenge-card-title {
+      color: var(--status-success);
+    }
+
+    .challenge-pts-badge {
+      background-color: var(--status-success);
+      color: #ffffff;
+    }
+
+    .challenge-card-cta {
+      background-color: var(--status-success);
+      color: #ffffff;
+    }
+  }
+}
+
+/* Flagship Challenge Modal V2 */
+.challenge-modal-v2 {
+  position: relative;
+  border: 1px solid var(--porcelain-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(10, 22, 40, 0.16);
+  background-color: var(--porcelain-surface);
+
+  .challenge-modal-accent {
+    height: 4px;
+    width: 100%;
+    background-color: var(--signal-blue);
+  }
+
+  .challenge-modal-close {
+    opacity: 0.65;
+    transition: opacity 0.15s ease;
 
     &:hover {
-      background-color: #37d63e;
+      opacity: 1;
     }
+  }
+
+  .challenge-name {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--signal-navy);
+  }
+
+  .nav-tabs {
+    border-bottom: 1px solid var(--porcelain-border);
+    gap: 0.5rem;
+
+    .nav-link {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--signal-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 0.25rem;
+      margin-right: 0.75rem;
+      background: transparent;
+
+      &:hover {
+        color: var(--signal-navy);
+      }
+
+      &.active {
+        color: var(--signal-blue);
+        border-bottom-color: var(--signal-blue);
+        background: transparent;
+      }
+    }
+  }
+
+  /* File Download Rows */
+  .challenge-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .challenge-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--porcelain-border);
+    background-color: var(--porcelain-canvas);
+  }
+
+  .challenge-file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .challenge-file-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 0.55rem;
+    background-color: var(--porcelain-surface);
+    border: 1px solid var(--porcelain-border);
+    color: var(--signal-slate);
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+
+  .challenge-file-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--signal-blue);
+  }
+
+  .challenge-file-sub {
+    font-size: 0.75rem;
+    color: var(--signal-muted);
+  }
+
+  .challenge-download-btn {
+    border: 1px solid var(--porcelain-border-strong);
+    background-color: var(--porcelain-surface);
+    color: var(--signal-navy);
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 0.55rem;
+    flex-shrink: 0;
+
+    &:hover {
+      border-color: var(--signal-blue);
+      color: var(--signal-blue);
+      background-color: var(--signal-blue-soft);
+    }
+  }
+
+  /* Hint Accordion Cards */
+  .challenge-hint-card {
+    border: 1px solid var(--porcelain-border);
+    border-radius: 0.75rem;
+    background-color: var(--porcelain-surface);
+    margin-bottom: 0.55rem;
+    overflow: hidden;
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background-color: var(--porcelain-canvas);
+      }
+    }
+
+    .hint-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--signal-navy);
+    }
+
+    .hint-sub {
+      font-size: 0.78rem;
+      color: var(--signal-muted);
+    }
+
+    .hint-chevron {
+      color: var(--signal-muted);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    &[open] .hint-chevron {
+      transform: rotate(180deg);
+    }
+
+    .hint-body {
+      padding: 0 1rem 0.9rem;
+      border-top: 1px solid var(--porcelain-subtle);
+      padding-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--signal-navy);
+    }
+  }
+
+  .challenge-conn-card {
+    background-color: var(--porcelain-subtle);
+    border: 1px solid var(--porcelain-border);
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .challenge-submit {
+    white-space: nowrap;
+    font-weight: 700;
   }
 }

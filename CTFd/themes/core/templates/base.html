@@ -49,13 +49,25 @@
 
 {% include "components/snackbar.html" %}
 
-<footer class="footer">
-  <div class="container text-center">
-    <a href="https://ctfd.io" class="text-secondary">
-      <small class="text-muted">
-        {% trans %}Powered by CTFd{% endtrans %}
-      </small>
-    </a>
+<footer class="footer footer-porcelain">
+  <div class="container">
+    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <div class="d-inline-flex align-items-center gap-2">
+        <img
+          src="{{ url_for('views.themes', path='img/acmxistoria-logo.webp') }}"
+          alt="ACMxIstoria"
+          height="26"
+          style="object-fit: contain;"
+        >
+        <span class="fw-semibold" style="color: var(--signal-navy);">ACMxIstoria</span>
+        <span class="text-muted">· ACM VIT-AP × Istoria</span>
+      </div>
+      <a href="https://ctfd.io" class="text-muted">
+        <small>
+          {% trans %}Powered by CTFd{% endtrans %}
+        </small>
+      </a>
+    </div>
   </div>
 </footer>
 

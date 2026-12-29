@@ -281,6 +281,8 @@ Alpine.data("ChallengeBoard", () => ({
   loaded: false,
   challenges: [],
   challenge: null,
+  searchQuery: "",
+  activeWave: "All",
 
   async init() {
     this.challenges = await CTFd.pages.challenges.getChallenges();
@@ -295,6 +297,81 @@ Alpine.data("ChallengeBoard", () => ({
         await this.loadChallenge(id);
       }
     }
+  },
+
+  extractWave(challenge) {
+    if (!challenge) return null;
+    const wavePattern = /wave\s*[-_]?\s*([1-9]\d*)/i;
+
+    if (Array.isArray(challenge.tags)) {
+      for (const tag of challenge.tags) {
+        const val = typeof tag === "string" ? tag : tag.value || "";
+        const match = val.match(wavePattern);
+        if (match) return `Wave ${match[1]}`;
+      }
+    }
+
+    if (challenge.category) {
+      const match = challenge.category.match(wavePattern);
+      if (match) return `Wave ${match[1]}`;
+    }
+
+    return null;
+  },
+
+  getWaves() {
+    const baseWaves = new Set(["Wave 1", "Wave 2", "Wave 3"]);
+    this.challenges.forEach(c => {
+      const w = this.extractWave(c);
+      if (w) baseWaves.add(w);
+    });
+    const sorted = Array.from(baseWaves).sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true }),
+    );
+    return ["All", ...sorted];
+  },
+
+  getWaveBadge(challenge) {
+    const wave = this.extractWave(challenge);
+    const category = challenge.category || "";
+    if (!wave) return category;
+    if (new RegExp(`wave\\s*[-_]?\\s*${wave.replace("Wave ", "")}`, "i").test(category)) {
+      return category;
+    }
+    return `${wave} - ${category}`;
+  },
+
+  getWaveCount(wave) {
+    if (wave === "All") return this.challenges.length;
+    return this.challenges.filter(c => this.extractWave(c) === wave).length;
+  },
+
+  getFilteredChallenges() {
+    const q = this.searchQuery.trim().toLowerCase();
+    let list = this.challenges.filter(c => {
+      const waveMatch = this.activeWave === "All" || this.extractWave(c) === this.activeWave;
+      if (!waveMatch) return false;
+      if (!q) return true;
+      const nameMatch = (c.name || "").toLowerCase().includes(q);
+      const catMatch = (c.category || "").toLowerCase().includes(q);
+      const tagMatch =
+        Array.isArray(c.tags) &&
+        c.tags.some(t => (t.value || "").toLowerCase().includes(q));
+      return nameMatch || catMatch || tagMatch;
+    });
+
+    try {
+      const f = CTFd.config.themeSettings.challenge_order;
+      if (f) {
+        const getSort = new Function(`return (${f})`);
+        list.sort(getSort());
+      }
+    } catch (error) {
+      console.log("Error running challenge_order function");
+      console.log(error);
+    }
+
+    return list;
   },
 
   getCategories() {

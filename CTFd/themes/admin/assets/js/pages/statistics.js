@@ -32,11 +32,13 @@ const graph_configs = {
 
       const option = {
         title: {
-          left: "center",
-          text: "Solve Counts",
+          show: false,
         },
         tooltip: {
           trigger: "item",
+          backgroundColor: "#0A1628",
+          borderColor: "#1E2F4A",
+          textStyle: { color: "#F8FAFC" },
         },
         toolbox: {
           show: true,
@@ -48,20 +50,27 @@ const graph_configs = {
             saveAsImage: { show: true },
           },
         },
+        grid: {
+          left: 140,
+          right: 48,
+          top: 32,
+          bottom: 42,
+        },
         xAxis: {
           name: "Solve Count",
           nameLocation: "middle",
+          nameGap: 26,
           type: "value",
+          splitLine: { lineStyle: { color: "#E4ECF5" } },
         },
         yAxis: {
-          name: "Challenge Name",
-          nameLocation: "middle",
-          nameGap: 60,
           type: "category",
           data: chals,
+          axisLine: { lineStyle: { color: "#DCE4EF" } },
           axisLabel: {
             interval: 0,
-            rotate: 0, //If the label names are too long you can manage this by rotating the label.
+            rotate: 0,
+            color: "#1C2C42",
           },
         },
         dataZoom: [
@@ -74,20 +83,27 @@ const graph_configs = {
             type: "inside",
             yAxisIndex: 0,
             show: true,
-            width: 20,
+            width: 18,
           },
           {
-            fillerColor: "rgba(233, 236, 241, 0.4)",
+            fillerColor: "rgba(11, 95, 255, 0.14)",
+            borderColor: "#DCE4EF",
             show: true,
             yAxisIndex: 0,
-            width: 20,
+            width: 18,
           },
         ],
         series: [
           {
-            itemStyle: { normal: { color: "#1f76b4" } },
+            itemStyle: {
+              normal: {
+                color: "#0B5FFF",
+                barBorderRadius: [0, 6, 6, 0],
+              },
+            },
             data: counts,
             type: "bar",
+            barMaxWidth: 26,
           },
         ],
       };
@@ -105,11 +121,13 @@ const graph_configs = {
 
       let option = {
         title: {
-          left: "center",
-          text: "Submission Percentages",
+          show: false,
         },
         tooltip: {
           trigger: "item",
+          backgroundColor: "#0A1628",
+          borderColor: "#1E2F4A",
+          textStyle: { color: "#F8FAFC" },
         },
         toolbox: {
           show: true,
@@ -119,22 +137,24 @@ const graph_configs = {
           },
         },
         legend: {
-          orient: "vertical",
-          top: "middle",
-          right: 0,
+          orient: "horizontal",
+          bottom: 0,
           data: ["Fails", "Solves"],
         },
         series: [
           {
             name: "Submission Percentages",
             type: "pie",
-            radius: ["30%", "50%"],
+            radius: ["50%", "72%"],
+            center: ["50%", "46%"],
             avoidLabelOverlap: false,
             label: {
               show: false,
               position: "center",
             },
             itemStyle: {
+              borderColor: "#ffffff",
+              borderWidth: 2,
               normal: {
                 label: {
                   show: true,
@@ -160,7 +180,7 @@ const graph_configs = {
             emphasis: {
               label: {
                 show: true,
-                fontSize: "30",
+                fontSize: "24",
                 fontWeight: "bold",
               },
             },
@@ -171,12 +191,12 @@ const graph_configs = {
               {
                 value: fails,
                 name: "Fails",
-                itemStyle: { color: "rgb(207, 38, 0)" },
+                itemStyle: { color: "#D92D20" },
               },
               {
                 value: solves,
                 name: "Solves",
-                itemStyle: { color: "rgb(0, 209, 64)" },
+                itemStyle: { color: "#0E9F6E" },
               },
             ],
           },
@@ -512,7 +532,12 @@ const graph_configs = {
         ],
         series: [
           {
-            itemStyle: { normal: { color: "#1f76b4" } },
+            itemStyle: {
+              normal: {
+                color: "#0B5FFF",
+                barBorderRadius: [6, 6, 0, 0],
+              },
+            },
             data: percents,
             type: "bar",
           },
@@ -628,7 +653,12 @@ const graph_configs = {
         ],
         series: [
           {
-            itemStyle: { normal: { color: "#1f76b4" } },
+            itemStyle: {
+              normal: {
+                color: "#0B5FFF",
+                barBorderRadius: [6, 6, 0, 0],
+              },
+            },
             data: sizes,
             type: "bar",
           },

@@ -1,12 +1,14 @@
 @import "includes/sticky-footer.css";
 
 .section-title {
-  border-top: 1px solid lightgray;
-  margin: 15px 0 5px 0;
-  font-size: 14px;
-  font-weight: bold;
-  padding: 10px 0 0 20px;
-  color: #636c76;
+  border-top: 1px solid #dce4ef;
+  margin: 18px 0 6px 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 12px 0 0 14px;
+  color: #687a91;
 }
 
 // Intended for the Bootstrap navbar icons
@@ -87,17 +89,12 @@ pre {
 .form-control {
   position: relative;
   display: block;
-  /*padding: 0.8em;*/
-  border-radius: 0;
-  /*background: #f0f0f0;*/
-  /*color: #aaa;*/
+  border-radius: 0.6rem;
   font-weight: 400;
-  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-appearance: none;
 }
 
 tbody tr:hover {
-  background-color: rgba(0, 0, 0, 0.1) !important;
+  background-color: #f0f5ff !important;
 }
 
 [data-href] {
@@ -113,12 +110,12 @@ input[type="checkbox"] {
 }
 
 .card-radio:checked + .card {
-  background-color: transparent !important;
-  border-color: #a3d39c;
-  box-shadow: 0 0 0 0.1rem #a3d39c;
+  background-color: #ebf2ff !important;
+  border-color: #0b5fff;
+  box-shadow: 0 0 0 3px rgba(11, 95, 255, 0.16);
   transition:
-    background-color 0.3s,
-    border-color 0.3s;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .card-radio:checked + .card .card-radio-clone {
@@ -221,3 +218,357 @@ th.sticky-col-score {
   border: 1px solid #dee2e6;
   background: white;
 }
+
+/* ==========================================================================
+   ACMxIstoria Statistics Dashboard — Porcelain & Signal Blue
+   ========================================================================== */
+
+.stats-page-wrapper {
+  background-color: #f5f7fb;
+  min-height: calc(100vh - 56px);
+  padding-bottom: 3rem;
+}
+
+.stats-container {
+  max-width: 1440px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.stats-hero {
+  position: relative;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 0%, #ebf2ff 0%, transparent 45%),
+    radial-gradient(circle at 90% 100%, #ebf2ff 0%, transparent 40%),
+    radial-gradient(#dce4ef 0.8px, transparent 0.8px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  border-bottom: 1px solid #dce4ef;
+  padding: 2rem 0;
+  margin-bottom: 1.75rem;
+}
+
+.stats-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #0b5fff 35%, #38bdf8 65%, transparent 100%);
+}
+
+.stats-hero-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(10, 22, 40, 0.08));
+}
+
+.stats-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0b5fff;
+  margin-bottom: 0.25rem;
+}
+
+.stats-title {
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0a1628;
+  line-height: 1.1;
+}
+
+.stats-subtitle {
+  font-size: 0.92rem;
+  color: #52647c;
+}
+
+.stats-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #ebf2ff;
+  border: 1px solid rgba(11, 95, 255, 0.2);
+  color: #0b5fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stats-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b5fff;
+  box-shadow: 0 0 0 3px rgba(11, 95, 255, 0.2);
+  animation: statsPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes statsPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+}
+
+/* KPI Bento Grid */
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.stats-kpi-card {
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 2px 8px rgba(10, 22, 40, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.stats-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #b7cef5;
+  box-shadow: 0 10px 24px rgba(11, 95, 255, 0.09);
+}
+
+.stats-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.stats-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #687a91;
+}
+
+.stats-kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ebf2ff;
+  color: #0b5fff;
+  font-size: 0.9rem;
+}
+
+.stats-kpi-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0a1628;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlight Callout Cards */
+.stats-highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(10, 22, 40, 0.04);
+}
+
+.stats-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.stats-highlight-success .stats-highlight-icon {
+  background: #ecfdf5;
+  color: #0e9f6e;
+}
+
+.stats-highlight-signal .stats-highlight-icon {
+  background: #ebf2ff;
+  color: #0b5fff;
+}
+
+.stats-icon-fallback {
+  display: none;
+}
+
+.stats-highlight-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.stats-highlight-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #687a91;
+}
+
+.stats-highlight-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0a1628;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats-highlight-badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-highlight-success .stats-highlight-badge {
+  background: #ecfdf5;
+  color: #046c4e;
+  border: 1px solid #a7f3d0;
+}
+
+.stats-highlight-signal .stats-highlight-badge {
+  background: #ebf2ff;
+  color: #0b5fff;
+  border: 1px solid rgba(11, 95, 255, 0.2);
+}
+
+/* Dashboard Chart Cards */
+.stats-card {
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(10, 22, 40, 0.04);
+  overflow: hidden;
+}
+
+.stats-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid #edf1f7;
+  background: #fbfcfe;
+}
+
+.stats-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0a1628;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.stats-card-desc {
+  font-size: 0.82rem;
+  color: #687a91;
+  margin-top: 0.15rem;
+}
+
+.stats-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #ebf2ff;
+  color: #0b5fff;
+  border: 1px solid rgba(11, 95, 255, 0.18);
+}
+
+.stats-card-body {
+  padding: 1.25rem 1.4rem;
+}
+
+/* Submission Breakdown Pills */
+.stats-sub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.stats-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-sub-pill .pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.stats-sub-pill-correct {
+  background: #ecfdf5;
+  color: #046c4e;
+  border: 1px solid #a7f3d0;
+}
+
+.stats-sub-pill-correct .pill-dot {
+  background: #0e9f6e;
+}
+
+.stats-sub-pill-wrong {
+  background: #fef3f2;
+  color: #b42318;
+  border: 1px solid #fecaca;
+}
+
+.stats-sub-pill-wrong .pill-dot {
+  background: #d92d20;
+}
+
+/* Modernized Matrix Table Header inside Statistics */
+.stats-page-wrapper .challenge-col {
+  background-color: #0a1628;
+  color: #f8fafc;
+}
+
+.stats-page-wrapper #matrix-scoreboard {
+  border-color: #dce4ef;
+  border-radius: 8px;
+}
+
+.stats-page-wrapper .spinner {
+  color: #0b5fff;
+  opacity: 0.85;
+}
+

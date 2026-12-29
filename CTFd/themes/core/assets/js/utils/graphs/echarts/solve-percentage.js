@@ -25,13 +25,11 @@ export function getOption(solves, fails, optionMerge) {
       {
         name: "Solve Percentages",
         type: "pie",
-        radius: ["30%", "50%"],
-        avoidLabelOverlap: false,
-        label: {
-          show: false,
-          position: "center",
-        },
+        radius: ["50%", "74%"],
         itemStyle: {
+          borderRadius: 6,
+          borderColor: "#ffffff",
+          borderWidth: 2,
           normal: {
             label: {
               show: true,
@@ -68,12 +66,12 @@ export function getOption(solves, fails, optionMerge) {
           {
             value: fails,
             name: "Fails",
-            itemStyle: { color: "rgb(207, 38, 0)" },
+            itemStyle: { color: "#D92D20" },
           },
           {
             value: solves,
             name: "Solves",
-            itemStyle: { color: "rgb(0, 209, 64)" },
+            itemStyle: { color: "#0E9F6E" },
           },
         ],
       },

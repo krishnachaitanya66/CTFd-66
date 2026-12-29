@@ -1,4 +1,4 @@
-/* Sticky footer styles
+/* Sticky footer styles — Flexbox Porcelain Footer
 -------------------------------------------------- */
 html {
   position: relative;
@@ -6,25 +6,19 @@ html {
 }
 
 body {
-  margin-bottom: 60px; /* Margin bottom by footer height */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-bottom: 3rem;
 }
 
 .footer {
-  position: absolute;
-
-  /* prevent scrollbars from showing on pages that don't use the full page height */
-  bottom: 1px;
-
+  flex-shrink: 0;
   width: 100%;
-
-  /* Set the fixed height of the footer here */
-  height: 60px;
-
-  /* Override line-height from core because we have two lines in the admin panel */
-  line-height: normal !important;
-
-  /* Avoid covering things */
-  z-index: -20;
-
-  /*background-color: #f5f5f5;*/
+  padding: 1.25rem 0;
+  line-height: 1.4;
 }

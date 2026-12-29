@@ -8,11 +8,26 @@ export function getOption(id, name, solves, awards, optionMerge) {
     title: {
       left: "center",
       text: "Score over Time",
+      textStyle: {
+        fontFamily: "Lato, sans-serif",
+        fontSize: 16,
+        fontWeight: 700,
+        color: "#0A1628",
+      },
     },
     tooltip: {
       trigger: "axis",
+      backgroundColor: "#0A1628",
+      borderColor: "#1E2F4A",
+      textStyle: {
+        color: "#F8FAFC",
+      },
       axisPointer: {
-        type: "cross",
+        type: "line",
+        lineStyle: {
+          color: "#0B5FFF",
+          type: "dashed",
+        },
       },
     },
     legend: {
@@ -40,6 +55,11 @@ export function getOption(id, name, solves, awards, optionMerge) {
     yAxis: [
       {
         type: "value",
+        splitLine: {
+          lineStyle: {
+            color: "#E4ECF5",
+          },
+        },
       },
     ],
     dataZoom: [
@@ -48,9 +68,13 @@ export function getOption(id, name, solves, awards, optionMerge) {
         type: "slider",
         xAxisIndex: [0],
         filterMode: "filter",
-        height: 20,
-        top: 35,
-        fillerColor: "rgba(233, 236, 241, 0.4)",
+        height: 18,
+        top: 38,
+        borderColor: "#DCE4EF",
+        fillerColor: "rgba(11, 95, 255, 0.14)",
+        handleStyle: {
+          color: "#0B5FFF",
+        },
       },
     ],
     series: [],
@@ -81,6 +105,12 @@ export function getOption(id, name, solves, awards, optionMerge) {
   option.series.push({
     name: name,
     type: "line",
+    smooth: 0.25,
+    symbolSize: 7,
+    lineStyle: {
+      width: 2.5,
+      color: "#0B5FFF",
+    },
     label: {
       normal: {
         show: true,
@@ -88,13 +118,11 @@ export function getOption(id, name, solves, awards, optionMerge) {
       },
     },
     areaStyle: {
-      normal: {
-        color: colorHash(name + id),
-      },
+      color: "rgba(11, 95, 255, 0.12)",
     },
     itemStyle: {
       normal: {
-        color: colorHash(name + id),
+        color: "#0B5FFF",
       },
     },
     data: cumulativeSum(scores),

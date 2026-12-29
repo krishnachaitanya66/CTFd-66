@@ -3,6 +3,7 @@
 {% block content %}
   <div class="jumbotron">
     <div class="container">
+      <span class="hero-eyebrow">ACMxIstoria</span>
       <h1>
         {% trans %}Login{% endtrans %}
       </h1>
@@ -10,8 +11,16 @@
   </div>
 
   <div class="container">
-    <div class="row">
-      <div class="col-md-8 col offset-md-2 col-lg-6 offset-lg-3">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="text-center mb-4">
+          <img
+            src="{{ url_for('views.themes', path='img/acmxistoria-logo.webp') }}"
+            alt="{{ Configs.ctf_name }}"
+            class="auth-logo"
+          >
+        </div>
+
         {% include "components/errors.html" %}
 
         {% if integrations.mlc() %}
@@ -19,7 +28,7 @@
             Login with Major League Cyber
           </a>
 
-          <hr>
+          <hr class="my-4">
         {% endif %}
 
         {% with form = Forms.auth.LoginForm() %}
@@ -40,15 +49,13 @@
               {{ form.password(class="form-control", value=password, autocomplete="current-password") }}
             </div>
 
-            <div class="row pt-3">
-              <div class="col-6 col-md-8">
-                <a class="align-middle" href="{{ url_for('auth.reset_password') }}">
-                  {% trans %}Forgot your password?{% endtrans %}
-                </a>
-              </div>
+            <div class="d-flex align-items-center justify-content-between pt-3 gap-3">
+              <a class="small fw-semibold" href="{{ url_for('auth.reset_password') }}">
+                {% trans %}Forgot your password?{% endtrans %}
+              </a>
 
-              <div class="col-6 col-md-4">
-                {{ form.submit(class="btn btn-block btn-primary w-100") }}
+              <div>
+                {{ form.submit(class="btn btn-primary px-4") }}
               </div>
             </div>
 

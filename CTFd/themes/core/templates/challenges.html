@@ -3,6 +3,7 @@
 {% block content %}
   <div class="jumbotron">
     <div class="container">
+      <span class="hero-eyebrow">ACMxIstoria · Arena</span>
       <h1>
         {% trans %}Challenges{% endtrans %}
       </h1>
@@ -16,14 +17,19 @@
       </div>
     </div>
 
-    <div 
-      x-data="ChallengeBoard" 
-      @load-challenges.window="loadChallenges()" 
+    <div
+      x-data="ChallengeBoard"
+      @load-challenges.window="loadChallenges()"
       @load-challenge.window="loadChallenge($event.detail)"
     >
       <div
-          x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" x-data=""
-          x-html="$store.challenge.data.view"
+        x-ref="challengeWindow"
+        id="challenge-window"
+        class="modal fade"
+        tabindex="-1"
+        role="dialog"
+        x-data=""
+        x-html="$store.challenge.data.view"
       ></div>
 
       <div x-show="!loaded">
@@ -35,36 +41,86 @@
       </div>
 
       <div x-show="loaded">
-        <template x-for="(category, idx) in getCategories()" :key="idx">
-          <div class="pt-5">
-            <div class="category-header mb-3">
-              <h3 x-text="category"></h3>
-            </div>
-
-            <div class="category-challenges d-flex flex-column">
-              <div class="challenges-row row">
-                <template x-for="(c, idx) in getChallenges(category)" :key="c.id">
-                  <div class="col-sm-6 col-md-4 col-lg-3 my-3">
-                    <button
-                        class="challenge-button btn btn-dark w-100 h-100"
-                        :class="[
-                          c.solved_by_me ? 'challenge-solved' : '',
-                          ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
-                        ];"
-                        :value="c.id" @click="loadChallenge(c.id)"
-                    >
-
-                      <div class="challenge-inner my-3">
-                        <p x-text="c.name"></p>
-                        <span x-text="c.value"></span>
-                      </div>
-                    </button>
-                  </div>
-                </template>
-              </div>
-            </div>
+        <!-- Search & Wave Filter Toolbar -->
+        <div class="challenge-toolbar mb-4">
+          <div class="challenge-search-wrap">
+            <i class="fas fa-search challenge-search-icon"></i>
+            <input
+              type="text"
+              class="form-control challenge-search-input"
+              placeholder="{% trans %}Search challenges...{% endtrans %}"
+              x-model="searchQuery"
+            >
           </div>
-        </template>
+
+          <div class="wave-filter-group" role="tablist" aria-label="Challenge Waves">
+            <template x-for="wave in getWaves()" :key="wave">
+              <button
+                type="button"
+                class="wave-filter-pill"
+                :class="{ 'active': activeWave === wave }"
+                @click="activeWave = wave"
+              >
+                <span x-text="wave"></span>
+                <span class="wave-count" x-text="getWaveCount(wave)"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <!-- Flagship 3-Column Challenge Cards Grid -->
+        <div class="row g-3" x-show="getFilteredChallenges().length > 0">
+          <template x-for="c in getFilteredChallenges()" :key="c.id">
+            <div class="col-md-6 col-lg-4">
+              <button
+                type="button"
+                class="challenge-button challenge-card-v2 w-100 h-100"
+                :class="[
+                  c.solved_by_me ? 'challenge-solved' : '',
+                  ...(c.tags || []).map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
+                ]"
+                :value="c.id"
+                @click="loadChallenge(c.id)"
+              >
+                <div class="challenge-card-top">
+                  <span class="challenge-wave-badge" x-text="getWaveBadge(c)"></span>
+                  <span class="challenge-pts-badge" x-text="`${c.value} pts`"></span>
+                </div>
+
+                <div class="challenge-card-body">
+                  <h4 class="challenge-card-title" x-text="c.name"></h4>
+                  <div class="challenge-card-tags" x-show="(c.tags || []).length > 0">
+                    <template x-for="(tag, tIdx) in (c.tags || []).slice(0, 3)" :key="tIdx">
+                      <span class="challenge-mini-tag" x-text="tag.value"></span>
+                    </template>
+                  </div>
+                </div>
+
+                <div class="challenge-card-footer">
+                  <span class="challenge-card-meta">
+                    <template x-if="typeof c.solves !== 'undefined'">
+                      <span x-text="`${c.solves} ${c.solves === 1 ? 'solve' : 'solves'}`"></span>
+                    </template>
+                  </span>
+                  <span class="challenge-card-cta" x-text="c.solved_by_me ? 'Solved' : 'Submit Flag'"></span>
+                </div>
+              </button>
+            </div>
+          </template>
+        </div>
+
+        <!-- Empty State -->
+        <div class="surface-card text-center py-5" x-show="getFilteredChallenges().length === 0">
+          <div class="mb-2" style="color: var(--signal-muted); font-size: 1.5rem;">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h4 class="mb-1">
+            <span x-text="activeWave === 'All' ? 'No challenges found' : `No challenges in ${activeWave} yet`"></span>
+          </h4>
+          <p class="text-muted small mb-0">
+            {% trans %}Try clearing your search or selecting another wave.{% endtrans %}
+          </p>
+        </div>
       </div>
     </div>
   </div>

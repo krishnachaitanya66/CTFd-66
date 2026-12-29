@@ -8,11 +8,28 @@ export function getOption(mode, places, optionMerge) {
     title: {
       left: "center",
       text: "Top 10 " + (mode === "teams" ? "Teams" : "Users"),
+      textStyle: {
+        fontFamily: "Lato, sans-serif",
+        fontSize: 16,
+        fontWeight: 700,
+        color: "#0A1628",
+      },
     },
     tooltip: {
       trigger: "axis",
+      backgroundColor: "#0A1628",
+      borderColor: "#1E2F4A",
+      borderWidth: 1,
+      textStyle: {
+        color: "#F8FAFC",
+        fontSize: 12,
+      },
       axisPointer: {
-        type: "cross",
+        type: "line",
+        lineStyle: {
+          color: "#0B5FFF",
+          type: "dashed",
+        },
       },
     },
     legend: {
@@ -43,6 +60,11 @@ export function getOption(mode, places, optionMerge) {
     yAxis: [
       {
         type: "value",
+        splitLine: {
+          lineStyle: {
+            color: "#E4ECF5",
+          },
+        },
       },
     ],
     dataZoom: [
@@ -51,9 +73,13 @@ export function getOption(mode, places, optionMerge) {
         type: "slider",
         xAxisIndex: [0],
         filterMode: "filter",
-        height: 20,
-        top: 35,
-        fillerColor: "rgba(233, 236, 241, 0.4)",
+        height: 18,
+        top: 38,
+        borderColor: "#DCE4EF",
+        fillerColor: "rgba(11, 95, 255, 0.14)",
+        handleStyle: {
+          color: "#0B5FFF",
+        },
       },
     ],
     series: [],
@@ -79,6 +105,11 @@ export function getOption(mode, places, optionMerge) {
     const data = {
       name: places[teams[i]]["name"],
       type: "line",
+      smooth: 0.25,
+      symbolSize: 6,
+      lineStyle: {
+        width: 2.5,
+      },
       label: {
         normal: {
           position: "top",

@@ -17,8 +17,8 @@
       "_echarts-DMnUvCip.js"
     ]
   },
-  "_userscore-D5_9JasN.js": {
-    "file": "assets/userscore-D5_9JasN.js",
+  "_userscore-C-kH1ONK.js": {
+    "file": "assets/userscore-C-kH1ONK.js",
     "name": "userscore",
     "imports": [
       "assets/js/index.js",
@@ -26,7 +26,7 @@
     ]
   },
   "assets/js/challenges.js": {
-    "file": "assets/challenges-CUVc4u9g.js",
+    "file": "assets/challenges-AN2B4OrC.js",
     "name": "challenges",
     "src": "assets/js/challenges.js",
     "isEntry": true,
@@ -65,7 +65,7 @@
     ]
   },
   "assets/js/scoreboard.js": {
-    "file": "assets/scoreboard-D1d97RxP.js",
+    "file": "assets/scoreboard-CtrpqrW7.js",
     "name": "scoreboard",
     "src": "assets/js/scoreboard.js",
     "isEntry": true,
@@ -104,26 +104,26 @@
     ]
   },
   "assets/js/teams/private.js": {
-    "file": "assets/teams_private-CVCbfTay.js",
+    "file": "assets/teams_private-Ai1U5XRl.js",
     "name": "teams_private",
     "src": "assets/js/teams/private.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
       "_clipboard-BfwoEetN.js",
-      "_userscore-D5_9JasN.js",
+      "_userscore-C-kH1ONK.js",
       "_index-3PlYvDYR.js",
       "_echarts-DMnUvCip.js"
     ]
   },
   "assets/js/teams/public.js": {
-    "file": "assets/teams_public-XWCs0PH_.js",
+    "file": "assets/teams_public-NvB6Belt.js",
     "name": "teams_public",
     "src": "assets/js/teams/public.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore-D5_9JasN.js",
+      "_userscore-C-kH1ONK.js",
       "_index-3PlYvDYR.js",
       "_echarts-DMnUvCip.js"
     ]
@@ -138,31 +138,31 @@
     ]
   },
   "assets/js/users/private.js": {
-    "file": "assets/users_private-DEqegoL1.js",
+    "file": "assets/users_private-nExwWeYG.js",
     "name": "users_private",
     "src": "assets/js/users/private.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore-D5_9JasN.js",
+      "_userscore-C-kH1ONK.js",
       "_index-3PlYvDYR.js",
       "_echarts-DMnUvCip.js"
     ]
   },
   "assets/js/users/public.js": {
-    "file": "assets/users_public-BKMMijy6.js",
+    "file": "assets/users_public-D0waIvv0.js",
     "name": "users_public",
     "src": "assets/js/users/public.js",
     "isEntry": true,
     "imports": [
       "assets/js/index.js",
-      "_userscore-D5_9JasN.js",
+      "_userscore-C-kH1ONK.js",
       "_index-3PlYvDYR.js",
       "_echarts-DMnUvCip.js"
     ]
   },
   "assets/scss/main.scss": {
-    "file": "assets/main-vVMP8eaE.css",
+    "file": "assets/main-DmcJtodu.css",
     "src": "assets/scss/main.scss",
     "isEntry": true,
     "name": "main",

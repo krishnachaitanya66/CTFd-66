@@ -2,7 +2,7 @@
 <html>
 
 <head>
-	<title>Admin Panel</title>
+	<title>ACMxIstoria · Admin Panel</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="shortcut icon" href="{{ url_for('views.themes', theme='admin', path='img/favicon.ico') }}" type="image/x-icon">
@@ -38,35 +38,61 @@
 </head>
 
 <body>
-	<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+	<nav class="navbar navbar-expand-lg navbar-porcelain fixed-top">
 		<div class="container">
-			<a href="{{ url_for('views.static_html', route='/') }}" class="navbar-brand">CTFd</a>
+			<a href="{{ url_for('views.static_html', route='/') }}" class="navbar-brand">
+				<img
+					class="img-responsive ctf_logo"
+					src="/themes/core/static/img/acmxistoria-logo.webp"
+					alt="ACMxIstoria"
+					height="38"
+				>
+				<span class="brand-wordmark d-none d-sm-inline-flex">
+					<span class="brand-title">ACMxIstoria</span>
+					<span class="brand-sub">Admin Console</span>
+				</span>
+			</a>
 			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#base-navbars"
 					aria-controls="base-navbars" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="base-navbars">
-				<ul class="navbar-nav mr-auto">
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.statistics') }}">Statistics</a></li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.notifications') }}">Notifications</a>
+				<ul class="navbar-nav mr-auto ml-lg-3">
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint == 'admin.statistics' else '' }}" href="{{ url_for('admin.statistics') }}">Statistics</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint == 'admin.notifications' else '' }}" href="{{ url_for('admin.notifications') }}">Notifications</a>
 					</li>
 					<li class="nav-item dropdown">
-						<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Pages</a>
+						<a href="#" class="nav-link dropdown-toggle {{ 'active' if request.endpoint in ['admin.pages_listing', 'admin.pages_new', 'admin.pages_detail'] else '' }}" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true">Pages</a>
 						<div class="dropdown-menu">
 							<a class="dropdown-item" href="{{ url_for('admin.pages_listing') }}">All Pages</a>
 							<a class="dropdown-item" href="{{ url_for('admin.pages_new') }}">New Page</a>
 						</div>
 					</li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.users_listing') }}">Users</a></li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint in ['admin.users_listing', 'admin.users_detail', 'admin.users_new'] else '' }}" href="{{ url_for('admin.users_listing') }}">Users</a>
+					</li>
 					{% if get_config('user_mode') == 'teams' %}
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.teams_listing') }}">Teams</a></li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint in ['admin.teams_listing', 'admin.teams_detail', 'admin.teams_new'] else '' }}" href="{{ url_for('admin.teams_listing') }}">Teams</a>
+					</li>
 					{% endif %}
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.scoreboard_listing') }}">Scoreboard</a></li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.challenges_listing') }}">Challenges</a></li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.modules_listing') }}">Modules</a></li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.audiences_listing') }}">Audiences</a></li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint == 'admin.scoreboard_listing' else '' }}" href="{{ url_for('admin.scoreboard_listing') }}">Scoreboard</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint in ['admin.challenges_listing', 'admin.challenges_detail', 'admin.challenges_new'] else '' }}" href="{{ url_for('admin.challenges_listing') }}">Challenges</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint in ['admin.modules_listing', 'admin.modules_detail', 'admin.modules_new'] else '' }}" href="{{ url_for('admin.modules_listing') }}">Modules</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint in ['admin.audiences_listing', 'admin.audiences_detail', 'admin.audiences_new'] else '' }}" href="{{ url_for('admin.audiences_listing') }}">Audiences</a>
+					</li>
 					<li class="nav-item dropdown">
-						<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button"
+						<a href="#" class="nav-link dropdown-toggle {{ 'active' if request.endpoint == 'admin.submissions_listing' else '' }}" data-toggle="dropdown" role="button"
 						   aria-haspopup="true" aria-expanded="true">Submissions</a>
 						<div class="dropdown-menu">
 							<a class="dropdown-item" href="{{ url_for('admin.submissions_listing') }}">All Submissions</a>
@@ -74,13 +100,15 @@
 							<a class="dropdown-item" href="{{ url_for('admin.submissions_listing', submission_type='incorrect') }}">Incorrect Submissions</a>
 						</div>
 					</li>
-					<li class="nav-item"><a class="nav-link" href="{{ url_for('admin.config') }}">Config</a></li>
+					<li class="nav-item">
+						<a class="nav-link {{ 'active' if request.endpoint == 'admin.config' else '' }}" href="{{ url_for('admin.config') }}">Config</a>
+					</li>
 
 					{% set plugin_menu = get_admin_plugin_menu_bar() %}
 					{% set plugins = get_menubar_plugins() %}
 					{% if plugin_menu or plugins %}
 						<li class="nav-item">
-							<a class="nav-link d-none d-md-block d-lg-block">|</a>
+							<a class="nav-link d-none d-lg-block text-muted px-1">|</a>
 						</li>
 
 						{% for menu in plugin_menu %}
@@ -100,17 +128,17 @@
 						<li class="nav-item dropdown">
 							<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Plugins <span class="caret"></span></a>
 							<ul class="dropdown-menu">
-									{% for plugin in plugins %}
-											<a class="dropdown-item" href="{{ request.script_root }}{{ plugin.route }}">{{ plugin.name }}</a>
-									{% endfor %}
+								{% for plugin in plugins %}
+									<a class="dropdown-item" href="{{ request.script_root }}{{ plugin.route }}">{{ plugin.name }}</a>
+								{% endfor %}
 							</ul>
 						</li>
 						{% endif %}
 					{% endif %}
 				</ul>
-				<ul class="nav navbar-nav navbar-right">
+				<ul class="nav navbar-nav navbar-right align-items-lg-center">
 					<li class="nav-item">
-						<a class="nav-link" href="https://docs.ctfd.io/" target="_blank">
+						<a class="nav-link nav-icon-btn" href="https://docs.ctfd.io/" target="_blank" title="Documentation">
 							<i class="far fa-question-circle"></i>
 						</a>
 					</li>
@@ -121,10 +149,10 @@
 
 	<main role="main">
 		{% if get_config('version_latest') %}
-		<div class="container-fluid bg-warning text-center py-3">
+		<div class="container-fluid bg-warning text-center py-2">
 			<div class="row">
 				<div class="col-md-12">
-					<a class="btn btn-warning" href="{{ get_config('version_latest') }}">
+					<a class="btn btn-warning btn-sm" href="{{ get_config('version_latest') }}">
 						A new CTFd version is available!
 					</a>
 				</div>
@@ -135,16 +163,26 @@
 		{% endblock %}
 	</main>
 
-	<footer class="footer pt-2">
-		<div class="container text-center">
-			<a href="https://ctfd.io" class="text-secondary">
-				<small class="text-muted">
-					Powered by CTFd
-				</small>
-			</a>
-			<span>
-				<small class="text-muted"><br> Version {{ get_config('ctf_version') }}</small>
-			</span>
+	<footer class="footer footer-porcelain">
+		<div class="container">
+			<div class="d-flex flex-column flex-sm-row align-items-center justify-content-between">
+				<div class="d-inline-flex align-items-center mb-2 mb-sm-0">
+					<img
+						src="/themes/core/static/img/acmxistoria-logo.webp"
+						alt="ACMxIstoria"
+						height="26"
+						class="mr-2"
+						style="object-fit: contain;"
+					>
+					<span class="font-weight-bold mr-1" style="color: #0a1628;">ACMxIstoria</span>
+					<span class="text-muted">· ACM VIT-AP × Istoria</span>
+				</div>
+				<div class="text-center text-sm-right">
+					<a href="https://ctfd.io" class="text-muted">
+						<small>Powered by CTFd · Version {{ get_config('ctf_version') }}</small>
+					</a>
+				</div>
+			</div>
 		</div>
 	</footer>
 
